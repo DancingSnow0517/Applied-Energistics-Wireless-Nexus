@@ -34,13 +34,13 @@
  * For more details, see https://docs.gradle.org/8.0.1/userguide/java_library_plugin.html#sec:java_library_configurations_graph
  */
 dependencies {
-    api(gtnh290.GT5Unofficial) { artifact { classifier = "dev" } }
-    api(gtnh290.newHorizonsCoreMod) { artifact { classifier = "dev" } }
-    api(gtnh290.appliedEnergistics2Unofficial) { artifact { classifier = "dev" } }
-    api(gtnh290.backhand) { artifact { classifier = "dev" } }
+    api(gtnhNightly.GT5Unofficial) { artifact { classifier = "dev" } }
+//    api(gtnhNightly.newHorizonsCoreMod) { artifact { classifier = "dev" } }
+    api(gtnhNightly.appliedEnergistics2NH) { artifact { classifier = "dev" } }
+    api(gtnhNightly.backhand) { artifact { classifier = "dev" } }
 
-    devOnlyNonPublishable("cn.dancingsnow.appeu:appeu:1.0.2:dev")
-    testImplementation("cn.dancingsnow.appeu:appeu:1.0.2:dev")
+//    devOnlyNonPublishable("cn.dancingsnow.appeu:appeu:1.0.2:dev")
+//    testImplementation("cn.dancingsnow.appeu:appeu:1.0.2:dev")
 
     // AE2's power tile hierarchy exposes optional Mekanism and RotaryCraft API types.
     // Keep the same 1.7.10 compile-only artifacts used by AE2 itself so these APIs are
@@ -48,7 +48,7 @@ dependencies {
     compileOnly(rfg.deobf("curse.maven:mekanism-268560:2475797"))
     compileOnly("curse.maven:rotarycraft-235596:4721191")
 
-    runtimeOnlyNonPublishable(gtnh290.angelica) { artifact { classifier = "dev" } }
+    runtimeOnlyNonPublishable(gtnhNightly.angelica) { artifact { classifier = "dev" } }
     // GTNH's launcher supplies fastutil; Gradle's development runs need it explicitly.
     runtimeOnlyNonPublishable("it.unimi.dsi:fastutil:8.5.18")
 
